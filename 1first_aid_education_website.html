@@ -1,0 +1,647 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Lifesave First Aid Education Portal</title>
+    <style>
+        /* CSS Variables & Global Styles */
+        :root {
+            --primary: #c0392b;
+            --secondary: #2c3e50;
+            --light-bg: #f8f9fa;
+            --dark-text: #333333;
+            --success: #27ae60;
+            --accent: #3498db;
+            --border-radius: 6px;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Segoe UI', Arial, sans-serif;
+        }
+
+        body {
+            background-color: var(--light-bg);
+            color: var(--dark-text);
+            line-height: 1.6;
+        }
+
+        /* Navigation Bar & Header (Flexbox Layout) */
+        header {
+            background-color: var(--secondary);
+            color: white;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1rem 2rem;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+
+        .logo h1 {
+            font-size: 1.5rem;
+        }
+
+        nav ul {
+            display: flex;
+            list-style: none;
+            gap: 1rem;
+        }
+
+        nav button {
+            background: transparent;
+            border: none;
+            color: white;
+            font-weight: bold;
+            font-size: 0.95rem;
+            padding: 0.5rem 0.8rem;
+            cursor: pointer;
+            border-radius: var(--border-radius);
+            transition: background 0.3s;
+        }
+
+        nav button:hover, nav button.nav-active {
+            background-color: var(--primary);
+        }
+
+        /* Container & Page Visibility */
+        main {
+            max-width: 1000px;
+            margin: 2rem auto;
+            padding: 0 1rem;
+        }
+
+        .page-section {
+            display: none;
+        }
+
+        .page-section.active-page {
+            display: block;
+        }
+
+        /* Hero Banner */
+        .hero {
+            background: linear-gradient(135deg, #e74c3c, #c0392b);
+            color: white;
+            padding: 3rem 2rem;
+            text-align: center;
+            border-radius: var(--border-radius);
+            margin-bottom: 2rem;
+        }
+
+        .hero h2 {
+            font-size: 2.2rem;
+            margin-bottom: 0.8rem;
+        }
+
+        .btn {
+            display: inline-block;
+            background-color: var(--secondary);
+            color: white;
+            padding: 0.6rem 1.4rem;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+            text-decoration: none;
+            font-weight: bold;
+            margin-top: 1rem;
+            transition: background 0.3s;
+        }
+
+        .btn:hover {
+            background-color: #1a252f;
+        }
+
+        /* Grid Layout Cards */
+        .features, .grid-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 1.5rem;
+            margin-top: 1rem;
+        }
+
+        .card {
+            background: white;
+            padding: 1.5rem;
+            border-radius: var(--border-radius);
+            box-shadow: 0 2px 8px rgba(0,0,0,0.06);
+            border-top: 4px solid var(--primary);
+        }
+
+        .card h3 {
+            margin-bottom: 0.5rem;
+            color: var(--secondary);
+        }
+
+        /* Data Tables */
+        .data-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 1.5rem 0;
+            background: white;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.05);
+        }
+
+        .data-table th, .data-table td {
+            border: 1px solid #ddd;
+            padding: 0.8rem;
+            text-align: left;
+        }
+
+        .data-table th {
+            background-color: var(--secondary);
+            color: white;
+        }
+
+        .data-table tr:nth-child(even) {
+            background-color: #f2f2f2;
+        }
+
+        /* Tab Switcher Module */
+        .tab-buttons {
+            display: flex;
+            gap: 0.5rem;
+            margin-top: 1rem;
+        }
+
+        .tab-btn {
+            padding: 0.6rem 1.2rem;
+            border: 1px solid #ccc;
+            background: #eee;
+            cursor: pointer;
+            font-weight: bold;
+            border-radius: 4px 4px 0 0;
+        }
+
+        .tab-btn.tab-active {
+            background: var(--primary);
+            color: white;
+            border-color: var(--primary);
+        }
+
+        .tab-content {
+            display: none;
+            background: white;
+            padding: 1.5rem;
+            border: 1px solid #ccc;
+            border-radius: 0 4px 4px 4px;
+        }
+
+        .tab-content.active-content {
+            display: block;
+        }
+
+        /* Interactive Checklist Module */
+        .interactive-list {
+            list-style: none;
+            margin-top: 1rem;
+        }
+
+        .interactive-list li {
+            padding: 0.8rem 1rem;
+            margin-bottom: 0.5rem;
+            background: white;
+            cursor: pointer;
+            border-left: 4px solid var(--accent);
+            border-radius: 4px;
+            box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+            transition: all 0.2s;
+        }
+
+        .interactive-list li.completed {
+            text-decoration: line-through;
+            background: #e8f8f5;
+            border-left-color: var(--success);
+            color: #7f8c8d;
+        }
+
+        /* Form Components & Validation */
+        .quiz-section, .feedback-section {
+            background: white;
+            padding: 2rem;
+            border-radius: var(--border-radius);
+            box-shadow: 0 2px 5px rgba(0,0,0,0.05);
+            margin-bottom: 2rem;
+        }
+
+        .form-group {
+            margin-bottom: 1.2rem;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 0.4rem;
+            font-weight: 600;
+        }
+
+        .form-group input, .form-group textarea, #searchInput {
+            width: 100%;
+            padding: 0.7rem;
+            border: 1px solid #ccc;
+            border-radius: 4px;
+            font-size: 0.95rem;
+        }
+
+        .error-msg {
+            color: var(--primary);
+            font-size: 0.85rem;
+            display: block;
+            margin-top: 0.25rem;
+        }
+
+        .result-box, .success-box {
+            margin-top: 1rem;
+            font-weight: bold;
+        }
+
+        .styled-list {
+            margin: 1rem 0 1.5rem 1.5rem;
+        }
+
+        .styled-list li {
+            margin-bottom: 0.5rem;
+        }
+
+        footer {
+            text-align: center;
+            padding: 1.5rem;
+            background: var(--secondary);
+            color: white;
+            margin-top: 3rem;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Embedded XML Data -->
+    <xml id="xmlData" style="display:none;">
+        <firstaid_portal>
+            <topics>
+                <topic id="t1"><title>CPR Procedures</title><category>Emergency Response</category></topic>
+                <topic id="t2"><title>Burn Care</title><category>Injury Treatment</category></topic>
+            </topics>
+            <emergency_contacts>
+                <contact><service>Universal Emergency</service><number>112</number></contact>
+                <contact><service>Ambulance</service><number>108</number></contact>
+            </emergency_contacts>
+        </firstaid_portal>
+    </xml>
+
+    <!-- Header Navigation -->
+    <header>
+        <div class="logo">
+            <h1>Lifesave First Aid</h1>
+        </div>
+        <nav>
+            <ul>
+                <li><button id="nav-home" class="nav-active" onclick="switchPage('home')">Home</button></li>
+                <li><button id="nav-procedures" onclick="switchPage('procedures')">Procedures</button></li>
+                <li><button id="nav-guidelines" onclick="switchPage('guidelines')">Emergency Guidelines</button></li>
+                <li><button id="nav-safety" onclick="switchPage('safety')">Safety Info</button></li>
+                <li><button id="nav-quiz" onclick="switchPage('quiz')">Quizzes & Feedback</button></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main>
+        <!-- Page 1: Home -->
+        <section id="page-home" class="page-section active-page">
+            <div class="hero">
+                <h2>Learn First Aid. Save Lives.</h2>
+                <p>Empowering individuals with essential knowledge for medical emergencies and immediate safety procedures.</p>
+                <button class="btn" onclick="switchPage('procedures')">Explore Procedures</button>
+            </div>
+
+            <div class="features">
+                <article class="card">
+                    <h3>CPR & Resuscitation</h3>
+                    <p>Step-by-step guidance on chest compressions and rescue breathing for adults and children.</p>
+                </article>
+                <article class="card">
+                    <h3>Emergency Hotline</h3>
+                    <p>Quick directory of nationwide emergency numbers and immediate response steps.</p>
+                </article>
+                <article class="card">
+                    <h3>Safety & Prevention</h3>
+                    <p>Proactive measures for home, workplace, and outdoor hazard prevention.</p>
+                </article>
+                <article class="card">
+                    <h3>Interactive Quiz</h3>
+                    <p>Test your life-saving knowledge and get instant feedback with score evaluation.</p>
+                </article>
+            </div>
+        </section>
+
+        <!-- Page 2: Procedures -->
+        <section id="page-procedures" class="page-section">
+            <h2>Standard First Aid Procedures</h2>
+
+            <!-- Interactive Feature 1: Tab Switcher -->
+            <div class="tab-container" style="margin-top: 1rem;">
+                <div class="tab-buttons">
+                    <button class="tab-btn tab-active" onclick="showProcedure('cpr', event)">CPR</button>
+                    <button class="tab-btn" onclick="showProcedure('choking', event)">Choking</button>
+                    <button class="tab-btn" onclick="showProcedure('burns', event)">Burns</button>
+                </div>
+
+                <div id="cpr" class="tab-content active-content">
+                    <h3>Cardiopulmonary Resuscitation (CPR)</h3>
+                    <ol class="styled-list">
+                        <li>Check the scene for safety and ensure the person is unresponsive.</li>
+                        <li>Call emergency services immediately.</li>
+                        <li>Place hands in center of chest and push hard and fast (100-120 bpm).</li>
+                        <li>Perform 30 compressions followed by 2 rescue breaths.</li>
+                    </ol>
+                </div>
+
+                <div id="choking" class="tab-content">
+                    <h3>Heimlich Maneuver (Choking Response)</h3>
+                    <ol class="styled-list">
+                        <li>Stand behind the victim and wrap arms around the waist.</li>
+                        <li>Make a fist and place it slightly above the navel.</li>
+                        <li>Grasp fist with the other hand and perform quick upward thrusts.</li>
+                        <li>Repeat until the airway is clear.</li>
+                    </ol>
+                </div>
+
+                <div id="burns" class="tab-content">
+                    <h3>Thermal Burn Management</h3>
+                    <ol class="styled-list">
+                        <li>Cool the burn with cool running water for 10-20 minutes.</li>
+                        <li>Remove non-sticking clothing or jewelry near the burn.</li>
+                        <li>Cover loosely with a clean, sterile bandage.</li>
+                        <li>Do not pop blisters or apply ice directly.</li>
+                    </ol>
+                </div>
+            </div>
+
+            <h3 style="margin-top: 2rem;">First Aid Action Summary</h3>
+            <table class="data-table">
+                <thead>
+                    <tr>
+                        <th>Condition</th>
+                        <th>Primary Action</th>
+                        <th>What NOT to Do</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>Bleeding</td>
+                        <td>Apply direct firm pressure with clean cloth</td>
+                        <td>Do not remove deeply embedded objects</td>
+                    </tr>
+                    <tr>
+                        <td>Fracture</td>
+                        <td>Immobilize the affected limb</td>
+                        <td>Do not attempt to realign broken bones</td>
+                    </tr>
+                    <tr>
+                        <td>Snake Bite</td>
+                        <td>Keep victim calm and limb below heart level</td>
+                        <td>Do not cut or attempt to suck out venom</td>
+                    </tr>
+                </tbody>
+            </table>
+        </section>
+
+        <!-- Page 3: Emergency Guidelines -->
+        <section id="page-guidelines" class="page-section">
+            <h2>Emergency Action Protocol</h2>
+            <p>Follow the <strong>DRABC</strong> protocol when approaching an emergency scene:</p>
+
+            <ul class="styled-list">
+                <li><strong>Danger:</strong> Ensure the area is safe for yourself, bystanders, and the victim.</li>
+                <li><strong>Response:</strong> Check if the person is conscious and responsive.</li>
+                <li><strong>Airway:</strong> Check if the victim's airway is clear and open.</li>
+                <li><strong>Breathing:</strong> Look, listen, and feel for normal breathing.</li>
+                <li><strong>Circulation:</strong> Check for major bleeding and signs of circulation.</li>
+            </ul>
+
+            <!-- Interactive Feature 2: Emergency Contact Live Search -->
+            <section class="search-section" style="margin-top: 2rem;">
+                <h3>Emergency Contacts Lookup</h3>
+                <input type="text" id="searchInput" placeholder="Search service (e.g. Ambulance, Fire)..." onkeyup="filterContacts()" style="margin-top: 0.5rem;">
+                
+                <table class="data-table" id="contactTable">
+                    <thead>
+                        <tr>
+                            <th>Emergency Service</th>
+                            <th>Contact Number</th>
+                            <th>Availability</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>National Emergency Number</td>
+                            <td>112</td>
+                            <td>24/7</td>
+                        </tr>
+                        <tr>
+                            <td>Ambulance Services</td>
+                            <td>102 / 108</td>
+                            <td>24/7</td>
+                        </tr>
+                        <tr>
+                            <td>Fire Department</td>
+                            <td>101</td>
+                            <td>24/7</td>
+                        </tr>
+                        <tr>
+                            <td>Poison Control Center</td>
+                            <td>1800-116-117</td>
+                            <td>24/7</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </section>
+        </section>
+
+        <!-- Page 4: Safety Info -->
+        <section id="page-safety" class="page-section">
+            <h2>Essential Safety & Prevention Tips</h2>
+
+            <div class="grid-container">
+                <article class="card">
+                    <h3>Home Safety Checklist</h3>
+                    <ul>
+                        <li>Keep first-aid kits accessible.</li>
+                        <li>Install smoke detectors.</li>
+                        <li>Store chemicals out of children's reach.</li>
+                    </ul>
+                </article>
+                <article class="card">
+                    <h3>Workplace Safety</h3>
+                    <ul>
+                        <li>Know emergency evacuation exits.</li>
+                        <li>Keep fire extinguishers unblocked.</li>
+                        <li>Report electrical hazards promptly.</li>
+                    </ul>
+                </article>
+            </div>
+
+            <!-- Interactive Feature 3: Interactive Kit Checklist Toggle -->
+            <section class="checklist-section" style="margin-top: 2rem;">
+                <h3>Essential First Aid Kit Checklist</h3>
+                <p>Click items as you pack them:</p>
+                <ul id="kitList" class="interactive-list">
+                    <li onclick="toggleItem(this)">Sterile Adhesive Bandages</li>
+                    <li onclick="toggleItem(this)">Antiseptic Wipes</li>
+                    <li onclick="toggleItem(this)">Sterile Gauze Pads</li>
+                    <li onclick="toggleItem(this)">Adhesive Tape</li>
+                    <li onclick="toggleItem(this)">Tweezers and Scissors</li>
+                    <li onclick="toggleItem(this)">Digital Thermometer</li>
+                </ul>
+            </section>
+        </section>
+
+        <!-- Page 5: Quizzes & Feedback -->
+        <section id="page-quiz" class="page-section">
+            <!-- Interactive Feature 4: Dynamic Quiz Evaluator -->
+            <div class="quiz-section">
+                <h2>First Aid Knowledge Quiz</h2>
+                <form id="quizForm">
+                    <div class="question" style="margin-top: 1rem;">
+                        <p><strong>1. What is the standard compression-to-breath ratio for adult CPR?</strong></p>
+                        <label><input type="radio" name="q1" value="15:2"> 15 compressions, 2 breaths</label><br>
+                        <label><input type="radio" name="q1" value="30:2"> 30 compressions, 2 breaths</label><br>
+                        <label><input type="radio" name="q1" value="50:2"> 50 compressions, 2 breaths</label>
+                    </div>
+
+                    <div class="question" style="margin-top: 1rem;">
+                        <p><strong>2. What is the first step in treating a minor thermal burn?</strong></p>
+                        <label><input type="radio" name="q2" value="ice"> Apply ice immediately</label><br>
+                        <label><input type="radio" name="q2" value="water"> Cool under running water for 10-20 min</label><br>
+                        <label><input type="radio" name="q2" value="butter"> Apply butter or oil</label>
+                    </div>
+
+                    <button type="button" class="btn" onclick="evaluateQuiz()">Submit Quiz</button>
+                </form>
+                <div id="quizResult" class="result-box"></div>
+            </div>
+
+            <!-- Form Validation & DOM Manipulation -->
+            <div class="feedback-section">
+                <h2>Student Feedback / Query Form</h2>
+                <form id="feedbackForm" onsubmit="return validateAndSubmitForm(event)">
+                    <div class="form-group">
+                        <label for="fullName">Full Name:</label>
+                        <input type="text" id="fullName" placeholder="HARSHVARDHAN SINGH PARMAR">
+                        <span id="nameError" class="error-msg"></span>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="email">Email Address:</label>
+                        <input type="email" id="email" placeholder="example@domain.com">
+                        <span id="emailError" class="error-msg"></span>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="comments">Feedback / Question:</label>
+                        <textarea id="comments" rows="4" placeholder="Type message..."></textarea>
+                        <span id="commentError" class="error-msg"></span>
+                    </div>
+
+                    <button type="submit" class="btn">Send Feedback</button>
+                </form>
+                <div id="formSuccess" class="success-box"></div>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <p>&copy; 2026 First Aid Education Portal | HARSHVARDHAN SINGH PARMAR (BTCB26O1026)</p>
+    </footer>
+
+    <!-- All Interactivity Logic -->
+    <script>
+        // Page Navigation Controller
+        function switchPage(pageId) {
+            const pages = document.querySelectorAll('.page-section');
+            pages.forEach(page => page.classList.remove('active-page'));
+
+            const navButtons = document.querySelectorAll('nav button');
+            navButtons.forEach(btn => btn.classList.remove('nav-active'));
+
+            document.getElementById(`page-${pageId}`).classList.add('active-page');
+            document.getElementById(`nav-${pageId}`).classList.add('nav-active');
+
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        // Feature 1: Tab Switcher (DOM Manipulation)
+        function showProcedure(tabId, evt) {
+            const contents = document.querySelectorAll('.tab-content');
+            contents.forEach(content => content.classList.remove('active-content'));
+
+            const buttons = document.querySelectorAll('.tab-btn');
+            buttons.forEach(btn => btn.classList.remove('tab-active'));
+
+            document.getElementById(tabId).classList.add('active-content');
+            if (evt && evt.currentTarget) {
+                evt.currentTarget.classList.add('tab-active');
+            }
+        }
+
+        // Feature 2: Emergency Contact Live Search
+        function filterContacts() {
+            const input = document.getElementById('searchInput').value.toLowerCase();
+            const rows = document.querySelectorAll('#contactTable tbody tr');
+
+            rows.forEach(row => {
+                const text = row.innerText.toLowerCase();
+                row.style.display = text.includes(input) ? '' : 'none';
+            });
+        }
+
+        // Feature 3: Interactive Checklist Toggle
+        function toggleItem(element) {
+            element.classList.toggle('completed');
+        }
+
+        // Feature 4: Dynamic Quiz Evaluation
+        function evaluateQuiz() {
+            let score = 0;
+            const q1 = document.querySelector('input[name="q1"]:checked');
+            const q2 = document.querySelector('input[name="q2"]:checked');
+            const resultBox = document.getElementById('quizResult');
+
+            if (q1 && q1.value === '30:2') score++;
+            if (q2 && q2.value === 'water') score++;
+
+            resultBox.innerHTML = `<p style="color: #27ae60; font-size: 1.1rem;">You scored ${score} out of 2!</p>`;
+        }
+
+        // Feature 5: Form Validation & Dynamic DOM Insertion
+        function validateAndSubmitForm(event) {
+            event.preventDefault();
+            
+            let valid = true;
+            const name = document.getElementById('fullName').value.trim();
+            const email = document.getElementById('email').value.trim();
+            const comments = document.getElementById('comments').value.trim();
+
+            document.getElementById('nameError').innerText = name ? '' : 'Name is required';
+            document.getElementById('emailError').innerText = email.includes('@') ? '' : 'Valid email required';
+            document.getElementById('commentError').innerText = comments ? '' : 'Comment cannot be empty';
+
+            if (!name || !email.includes('@') || !comments) {
+                valid = false;
+            }
+
+            if (valid) {
+                const successBox = document.getElementById('formSuccess');
+                successBox.style.color = '#27ae60';
+                successBox.innerText = `Thank you, ${name}! Your feedback has been recorded successfully.`;
+                document.getElementById('feedbackForm').reset();
+            }
+
+            return false;
+        }
+    </script>
+</body>
+</html>
